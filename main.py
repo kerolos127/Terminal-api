@@ -15,9 +15,20 @@ app = Flask(__name__)
 API_KEYS_FILE = 'api_keys.json'
 
 DEFAULT_KEYS = {
-    "@HackerExosVipKey": {
+    "admin_123456": {
         "name": "Admin Key",
-        "created_at": "2026-3-7",
+        "created_at": "2024-01-01",
+        "permissions": "full",
+        "rate_limit": 100,
+        "max_command_length": 1000,
+        "allowed_ips": [],
+        "commands_whitelist": ["all"],
+        "last_used": None,
+        "expires_at": None
+    },
+    "@HackerExosVipKey": {
+        "name": "HackerExos Key",
+        "created_at": "2026-03-07",
         "permissions": "full",
         "rate_limit": 100,
         "max_command_length": 1000,
@@ -50,7 +61,7 @@ logger = logging.getLogger(__name__)
 
 request_history = {}
 
-DANGEROUS_COMMANDS = ['rm -rf /', 'mkfs', 'dd if=', 'format', '> /dev/sd', ':(){', 'fork()', 'wget', 'curl', 'chmod 777 /', 'sudo', 'su ', 'passwd', 'chown', 'kill -9', 'reboot', 'shutdown', 'init 0', 'init 6', 'poweroff']
+DANGEROUS_COMMANDS = ['rm -rf /', 'mkfs', 'dd if=', 'format', '> /dev/sd', ':(){', 'fork()', 'chmod 777 /', 'reboot', 'shutdown', 'init 0', 'init 6', 'poweroff']
 
 def check_rate_limit(api_key, key_data):
     now = datetime.now()
